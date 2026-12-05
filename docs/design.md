@@ -90,7 +90,7 @@ api.github.com（作品以 JSON 提交到用户指定的仓库目录）
   "name": "我的城堡",
   "created": "2026-12-05T00:00:00.000Z",
   "bricks": [
-    {"id": 1, "type": "2x4", "x": 0, "y": 0, "z": 0, "rot": 0, "color": "#d01012"}
+    {"id": 1, "type": "brick-2x4", "x": 0, "y": 0, "z": 0, "rot": 0, "color": "#d01012"}
   ]
 }
 ```

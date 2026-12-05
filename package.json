@@ -1,0 +1,15 @@
+{
+  "name": "brix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "3D brick-building game with JSON export/import and GitHub saving (static site on Cloudflare Pages)",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/check_model.mjs && node tests/check_github.mjs",
+    "deploy": "wrangler pages deploy ./public --project-name=brix"
+  },
+  "devDependencies": {
+    "jsdom": "^28.0.0"
+  }
+}
