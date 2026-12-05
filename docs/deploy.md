@@ -76,10 +76,9 @@ bash ~/.hermes/skills/devops/cloudflare-deploy/scripts/cf-deploy.sh ./public bri
 | 其他安全头 | `X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN` |
 | 缓存 | `/vendor/*` 为 `max-age=31536000, immutable`；HTML 为 `max-age=0, must-revalidate` |
 | `/index.html` | 308 跳转到 `/`（Pages 的规范化行为，符合预期） |
+| 部署专属域名 | 部署后约 5 分钟内 TLS 握手失败（edge 未为该 SNI 出示证书），复查后返回 200 |
 
 ## 7. 未验证项
 
-- 部署专属域名 `<deployment-id>.brix-cjb.pages.dev`：部署后数分钟内 TLS 握手失败（edge 未为该 SNI 出示证书，
-  `sslv3 alert handshake failure` / alert 40），生产地址不受影响。稍后复查。
 - 浏览器内的真实 WebGL 渲染、鼠标拾取与轨道操作：本机无浏览器与 GPU，只有场景图（Node）与页面（jsdom）两级检查。
 - 浏览器到 `api.github.com` 的真实保存与读取：面板逻辑用 mock `fetch` 验证；线上 CSP 已放行该源。
