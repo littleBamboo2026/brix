@@ -6,7 +6,7 @@
   "description": "3D brick-building game with JSON export/import and GitHub saving (static site on Cloudflare Pages)",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node tests/check_model.mjs && node tests/check_github.mjs",
+    "test": "node tests/check_model.mjs && node tests/check_github.mjs && node tests/check_scene.mjs && node tests/check_site.mjs && node tests/check_serve.mjs && node tests/check_dom.mjs",
     "deploy": "wrangler pages deploy ./public --project-name=brix"
   },
   "devDependencies": {

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>brix · 3D 积木搭建</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/errors.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>brix</h1>
+      <p class="sub">3D 积木搭建 · 作品可导出、导入、存到 GitHub</p>
+    </header>
+
+    <section>
+      <h2>工具</h2>
+      <div class="seg" id="tool-buttons" role="group" aria-label="工具">
+        <button type="button" data-tool="place">放置</button>
+        <button type="button" data-tool="delete">删除</button>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-rotate">旋转 (R)</button>
+        <button type="button" id="btn-undo">撤销</button>
+        <button type="button" id="btn-redo">重做</button>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-clear">清空</button>
+        <button type="button" id="btn-view">重置视角</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>零件 <span id="type-count" class="count"></span></h2>
+      <div id="type-list" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>颜色 <span id="color-count" class="count"></span></h2>
+      <div id="color-list" class="swatches"></div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <div id="view-root"></div>
+    <div id="hud">
+      <span id="hud-count">0 块</span>
+      <span id="hud-tool">放置</span>
+      <span id="hud-type"></span>
+    </div>
+    <div id="banner" hidden></div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <aside id="panel">
+    <section>
+      <h2>我的作品</h2>
+      <label class="field">名称
+        <input type="text" id="build-name" maxlength="80" autocomplete="off">
+      </label>
+      <div class="row">
+        <button type="button" id="btn-export">导出 JSON</button>
+        <button type="button" id="btn-import">导入 JSON</button>
+      </div>
+      <input type="file" id="file-input" accept="application/json,.json" hidden>
+      <p class="hint" id="works-msg"></p>
+    </section>
+
+    <section>
+      <h2>GitHub 存储</h2>
+      <label class="field">Token
+        <input type="password" id="gh-token" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">Owner
+        <input type="text" id="gh-owner" autocomplete="off">
+      </label>
+      <label class="field">Repo
+        <input type="text" id="gh-repo" autocomplete="off">
+      </label>
+      <div class="row">
+        <label class="field">Branch
+          <input type="text" id="gh-branch" autocomplete="off">
+        </label>
+        <label class="field">目录
+          <input type="text" id="gh-dir" autocomplete="off">
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-gh-save">保存到 GitHub</button>
+        <button type="button" id="btn-gh-list">读取列表</button>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-gh-clear">清除 token</button>
+      </div>
+      <p class="hint">Token 只保存在本机浏览器，只会发往 api.github.com。建议使用只授权单个仓库的细粒度 token。</p>
+      <p class="hint" id="gh-msg"></p>
+      <ul id="gh-list" class="files"></ul>
+    </section>
+  </aside>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

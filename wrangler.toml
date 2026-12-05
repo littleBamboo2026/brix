@@ -1,0 +1,10 @@
+# Cloudflare Pages project for brix.
+# Deploy: npx wrangler pages project create brix --production-branch=main
+#         npx wrangler pages deploy ./public --project-name=brix
+
+name = "brix"
+pages_build_output_dir = "./public"
+compatibility_date = "2025-01-01"
+
+# Fully static: no bindings, no secrets, no runtime.
+# Cache and security headers live in public/_headers (CSP allows api.github.com).

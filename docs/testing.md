@@ -105,8 +105,26 @@ npm test           # 依次运行 check_model / check_github / check_scene / che
 
 ## 6. 测试结果
 
-（最后阶段回填）
+实测时间：2026-12-05 · Node 26.12.1 · three.js r160 · jsdom 28.1.0 · `npm test` 一次跑完六个脚本。
+
+| 脚本 | 结果 | 关键实测值 |
+|---|---|---|
+| `check_model.mjs` | 通过 | 18 种零件 / 14 色；14 类非法导入整份拒绝；1000 块上限；重叠目标自动抬升到 y=6；历史上限生效 |
+| `check_github.mjs` | 通过 | 列表只返回 `.json` 并带 sha；新建不带 sha、更新带 sha；409 重取 sha 重试 1 次；401/403/404/422 中文提示；只访问 `api.github.com` |
+| `check_scene.mjs` | 通过 | 3 块 → 3 个盒体 + 12 个凸点（光面板无凸点）；砖高 1.2、板落在 y=1.4；高亮开/关；删除后 2 块 8 凸点；幽灵预览定位、旋转、红绿着色 |
+| `check_site.mjs` | 通过 | 3 个引用全部相对路径且文件存在；无内联脚本；CSP 只放行 `api.github.com`；自带 `404.html`；`pages_build_output_dir = ./public` |
+| `check_serve.mjs` | 通过 | 13 个资源返回 200；`/nope.js` 返回 404；3 条目录穿越路径全部被拒 |
+| `check_dom.mjs` | 通过 | 面板 18/14；草稿恢复 1 块、放置后 2 块并落盘；撤销/重做 1↔2；导出 398 字节合法 JSON；非法导入被拒且作品不变；GitHub 保存 PUT 到 `builds/导入的作品.json`、列表 1 个、载入成功；token 不出现在导出与提交体；WebGL 不可用时横幅提示且数据面板可用；`window.__errors` 为空 |
+
+检查过程中发现并修复的缺陷：`applyHighlight` 引用了未传入的全局 `THREE`（Node 与浏览器都会抛 `ReferenceError`），
+已改为显式传参 `applyHighlight(THREE, scene, brickId)`，并同步更新 `view3d.js` 与检查脚本。
 
 ## 7. 结论与遗留问题
 
-（最后阶段回填）
+结论：A1–A9 全部有自动化检查覆盖并通过；A9 由 `git log --oneline` 的分阶段提交（各自独立并已推送）证明。
+
+遗留问题：
+
+- 真实 GPU 浏览器中的画面、鼠标拾取与轨道操作未在本机验证（本机无浏览器与 GPU）。需要人工在有浏览器的机器上打开线上地址验收。
+- GitHub token 保存在浏览器 `localStorage`（面板可一键清除），属于本机明文存储。共享设备上建议使用只授权单个仓库的细粒度 token。
+- 作品默认写入仓库的 `builds/` 目录；保存冲突策略为 409 时重取 sha 重试一次，仍冲突则提示失败。

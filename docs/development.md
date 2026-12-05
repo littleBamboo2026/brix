@@ -60,7 +60,7 @@ brix/
 ### 4.3 `scene.js`（纯函数，THREE 作为参数）
 - `buildScene(THREE, build)`：每块积木一个盒体 Mesh；全部凸点合成一个 `InstancedMesh`。
 - 返回 `{ root, brickMeshes, studMesh }`，盒体带 `userData.brickId` 供拾取。
-- `applyHighlight(scene, brickId)`：悬停 / 选中高亮。
+- `applyHighlight(THREE, scene, brickId)`：悬停 / 选中高亮。
 
 ### 4.4 `view3d.js`
 渲染器、相机、右键拖拽轨道、滚轮缩放、raycast 拾取、幽灵预览。
