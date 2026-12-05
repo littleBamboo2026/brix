@@ -62,7 +62,7 @@ bash ~/.hermes/skills/devops/cloudflare-deploy/scripts/cf-deploy.sh ./public bri
 
 - 项目：`brix`（Cloudflare Pages，生产分支 `main`）
 - 生产地址：<https://brix-cjb.pages.dev>
-- 本次部署：<https://e55c4b5b.brix-cjb.pages.dev>（上传 12 个文件）
+- 本次部署：<https://ebfdc57a.brix-cjb.pages.dev>（12 个文件与上一版完全相同，Pages 直接复用，0.45 秒）
 
 生产地址实测：
 
@@ -76,7 +76,7 @@ bash ~/.hermes/skills/devops/cloudflare-deploy/scripts/cf-deploy.sh ./public bri
 | 其他安全头 | `X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN` |
 | 缓存 | `/vendor/*` 为 `max-age=31536000, immutable`；HTML 为 `max-age=0, must-revalidate` |
 | `/index.html` | 308 跳转到 `/`（Pages 的规范化行为，符合预期） |
-| 部署专属域名 | 部署后约 5 分钟内 TLS 握手失败（edge 未为该 SNI 出示证书），复查后返回 200 |
+| 部署专属域名 | 首次部署后约 5 分钟内 TLS 握手失败（edge 未为该 SNI 出示证书），复查后 200；本次部署首次请求即 200 |
 
 ## 7. 未验证项
 
